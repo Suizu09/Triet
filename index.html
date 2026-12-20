@@ -180,24 +180,24 @@
       <!-- QUICK MODES + HISTORY -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
         <div class="lg:col-span-2 rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 p-5 shadow-sm space-y-4">
-          <h3 class="text-base font-bold flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
-            Mốc luyện tập nhanh &amp; Thử thách
-          </h3>
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-            <button onclick="startQuickQuiz('all', 20, true, 'Ôn tập nhanh 20 câu')" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+            <button onclick="startQuickQuiz('all', 20, true, 'Ôn tập nhanh 20 câu', false)" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
               <div class="text-lg font-extrabold text-navy-900 dark:text-amber-400">20 câu</div>
               <div class="text-xs text-slate-500 dark:text-slate-300">Khởi động • Tính giờ</div>
             </button>
-            <button onclick="startQuickQuiz('all', 50, true, 'Ôn tập 50 câu')" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
+            <button onclick="startQuickQuiz('all', 50, true, 'Ôn tập 50 câu', false)" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
               <div class="text-lg font-extrabold text-navy-900 dark:text-amber-400">50 câu</div>
               <div class="text-xs text-slate-500 dark:text-slate-300">Chuẩn đề • Tính giờ</div>
             </button>
-            <button onclick="startQuickQuiz('all', 100, true, 'Ôn tập 100 câu')" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
+            <button onclick="startExam60()" class="p-3.5 rounded-xl border-2 border-amber-400 bg-amber-500/10 hover:bg-amber-500/20 text-left transition">
+              <div class="text-lg font-extrabold text-amber-700 dark:text-amber-300">60 câu</div>
+              <div class="text-xs text-amber-700/80 dark:text-amber-200/80 font-semibold">Nộp bài mới chấm</div>
+            </button>
+            <button onclick="startQuickQuiz('all', 100, true, 'Ôn tập 100 câu', false)" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
               <div class="text-lg font-extrabold text-navy-900 dark:text-amber-400">100 câu</div>
               <div class="text-xs text-slate-500 dark:text-slate-300">Chuyên sâu • Tính giờ</div>
             </button>
-            <button onclick="startQuickQuiz('all', 300, true, 'Ôn tập 300 câu')" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
+            <button onclick="startQuickQuiz('all', 300, true, 'Ôn tập 300 câu', false)" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
               <div class="text-lg font-extrabold text-navy-900 dark:text-amber-400">300 câu</div>
               <div class="text-xs text-slate-500 dark:text-slate-300">Bền bỉ • Tính giờ</div>
             </button>
@@ -205,7 +205,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <button onclick="switchTab('exam50')" class="p-4 rounded-xl bg-amber-500/15 border border-amber-500/40 hover:bg-amber-500/25 text-left transition">
               <div class="font-bold text-amber-700 dark:text-amber-300 text-sm">Ôn thi thử 50 câu / 60 phút</div>
-              <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">Đếm ngược 60:00, phủ đều 3 chương, hết giờ tự động chấm điểm.</div>
+              <div class="text-xs text-slate-600 dark:text-slate-300 mt-1">Đếm ngược 60:00, gửi đáp án mới chấm điểm &amp; giải thích từng câu.</div>
             </button>
             <button onclick="switchTab('challenge')" class="p-4 rounded-xl bg-navy-900/10 dark:bg-white/10 border border-navy-300 dark:border-white/20 hover:bg-navy-900/15 text-left transition">
               <div class="font-bold text-navy-900 dark:text-white text-sm">Thách thức toàn bộ 458 câu gốc</div>
@@ -254,7 +254,7 @@
         <div>
           <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-500/15 text-sky-700 dark:text-sky-300 text-xs font-bold mb-2">ÔN TẬP TRỘN ĐỀ</span>
           <h2 class="text-xl sm:text-2xl font-extrabold">Ôn tập ngẫu nhiên cả 3 chương (Không giới hạn thời gian)</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tùy chỉnh số lượng câu từ 50–100 hoặc chọn nhanh các mốc 20, 50, 100, 300 câu. Có giải thích &amp; mở rộng ngay khi chọn đáp án.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mt-1">Tùy chỉnh số lượng câu từ 50–100 hoặc chọn nhanh các mốc 20, 50, 60, 100, 300 câu. Có thể chọn xem đáp án ngay hoặc nộp bài mới chấm.</p>
         </div>
         <div class="bg-slate-50 dark:bg-navy-800 rounded-xl p-4 border border-slate-200 dark:border-navy-700 space-y-3">
           <div class="flex items-center justify-between">
@@ -265,13 +265,43 @@
           <div class="flex flex-wrap gap-2 pt-1">
             <button onclick="setRandomQuick(20)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-semibold hover:border-amber-400">20 câu</button>
             <button onclick="setRandomQuick(50)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-semibold hover:border-amber-400">50 câu</button>
+            <button onclick="setRandomQuick(60)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-semibold hover:border-amber-400">60 câu</button>
             <button onclick="setRandomQuick(100)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-semibold hover:border-amber-400">100 câu</button>
             <button onclick="setRandomQuick(300)" class="px-3 py-1.5 rounded-lg bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600 text-xs font-semibold hover:border-amber-400">300 câu</button>
           </div>
         </div>
+        <!-- CHỌN KIỂU CHẤM ĐIỂM CHO RANDOM -->
+        <div class="bg-slate-50 dark:bg-navy-800 rounded-xl p-4 border border-slate-200 dark:border-navy-700 space-y-2.5">
+          <div class="text-sm font-semibold">Chọn kiểu hiển thị đáp án &amp; chấm điểm:</div>
+          <div class="flex flex-wrap gap-3">
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input type="radio" name="randomGradeMode" value="instant" checked class="accent-amber-500 w-4 h-4" />
+              <span>Xem đáp án &amp; giải thích ngay khi chọn</span>
+            </label>
+            <label class="inline-flex items-center gap-2 text-sm cursor-pointer">
+              <input type="radio" name="randomGradeMode" value="submit" class="accent-amber-500 w-4 h-4" />
+              <span>Gửi đáp án / Nộp bài mới chấm điểm</span>
+            </label>
+          </div>
+        </div>
         <div class="flex flex-wrap items-center gap-3">
-          <button onclick="startQuickQuiz('all', parseInt(document.getElementById('randomCountSlider').value,10), false, 'Ôn tập trộn đề (Random)')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm shadow transition">Bắt đầu trộn đề ngay</button>
+          <button onclick="startRandomCustom()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm shadow transition">Bắt đầu trộn đề ngay</button>
           <span class="text-xs text-slate-500 dark:text-slate-400">* Đáp án và thứ tự A, B, C, D luôn được giữ nguyên tuyệt đối.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXAM 50 VIEW -->
+    <section id="view-exam50" class="hidden fade-in">
+      <div class="rounded-2xl bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 p-6 shadow-sm space-y-4">
+        <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-700 dark:text-amber-300 text-xs font-bold">MÔ PHỎNG PHÒNG THI • NỘP BÀI MỚI CHẤM</span>
+        <h2 class="text-2xl font-extrabold">Thi thử 50 câu / 60 phút &amp; Mốc 60 câu</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-300 max-w-2xl">
+          Áp dụng cơ chế <strong>Gửi đáp án mới chấm</strong>: khi làm bài bạn chỉ đánh dấu lựa chọn A/B/C/D (có thể đổi đáp án thoải mái trước khi nộp). Sau khi bấm <strong>Nộp bài &amp; Chấm điểm</strong> (hoặc hết giờ), hệ thống sẽ chấm điểm, lưu câu sai và hiển thị <strong>giải thích chi tiết cho từng câu đúng và sai</strong>.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="startExam50()" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 dark:bg-amber-500 dark:hover:bg-amber-400 dark:text-navy-950 text-white font-bold text-sm shadow-lg transition">Bắt đầu thi thử 50 câu (60:00)</button>
+          <button onclick="startExam60()" class="px-6 py-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-800 dark:text-amber-200 font-bold text-sm transition">Làm mốc 60 câu (Nộp bài mới chấm)</button>
         </div>
       </div>
     </section>
@@ -329,16 +359,16 @@
           <button onclick="exitQuiz()" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 dark:hover:bg-navy-700 text-xs font-bold transition">← Quay lại</button>
           <div class="min-w-0">
             <div id="quizTitle" class="font-bold text-sm sm:text-base truncate">Đang làm bài</div>
-            <div class="text-xs text-slate-500 dark:text-slate-400">
-              Tiến độ: <span id="quizProgressText" class="font-semibold text-navy-800 dark:text-amber-300">0/0</span> •
-              Đúng: <span id="quizCorrectLive" class="font-semibold text-emerald-600 dark:text-emerald-400">0</span> •
-              Sai: <span id="quizWrongLive" class="font-semibold text-rose-600 dark:text-rose-400">0</span>
+            <div class="text-xs text-slate-500 dark:text-slate-400" id="quizLiveStats">
+              Tiến độ: <span id="quizProgressText" class="font-semibold text-navy-800 dark:text-amber-300">0/0</span>
+              <span id="quizLiveScoreWrap"> • Đúng: <span id="quizCorrectLive" class="font-semibold text-emerald-600 dark:text-emerald-400">0</span> • Sai: <span id="quizWrongLive" class="font-semibold text-rose-600 dark:text-rose-400">0</span></span>
+              <span id="quizExamModeBadge" class="hidden ml-1 px-2 py-0.5 rounded bg-amber-500/20 text-amber-700 dark:text-amber-300 font-semibold">Chế độ: Nộp bài mới chấm</span>
             </div>
           </div>
         </div>
         <div class="flex items-center gap-2">
           <div id="quizTimerBox" class="hidden px-3 py-1.5 rounded-xl bg-navy-900 dark:bg-navy-800 text-amber-400 font-mono text-sm font-bold border border-navy-700">00:00</div>
-          <button onclick="finishQuiz()" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">Nộp bài &amp; Tổng kết</button>
+          <button onclick="finishQuiz()" id="btnSubmitQuiz" class="px-4 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-bold transition">Nộp bài &amp; Chấm điểm</button>
         </div>
       </div>
 
@@ -382,9 +412,9 @@
           </div>
 
           <!-- Summary Card -->
-          <div id="quizSummaryCard" class="hidden rounded-2xl bg-white dark:bg-navy-900 border-2 border-amber-400 p-6 shadow-lg space-y-4">
+          <div id="quizSummaryCard" class="hidden rounded-2xl bg-white dark:bg-navy-900 border-2 border-amber-400 p-6 shadow-lg space-y-5">
             <h3 class="text-xl font-extrabold text-navy-900 dark:text-white">Kết quả bài làm</h3>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
               <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30">
                 <div id="sumCorrect" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">0</div>
                 <div class="text-xs text-slate-600 dark:text-slate-300">Số câu đúng</div>
@@ -393,11 +423,15 @@
                 <div id="sumWrong" class="text-2xl font-extrabold text-rose-600 dark:text-rose-400">0</div>
                 <div class="text-xs text-slate-600 dark:text-slate-300">Số câu sai</div>
               </div>
+              <div class="p-3 rounded-xl bg-slate-100 dark:bg-navy-800 border border-slate-300 dark:border-navy-600">
+                <div id="sumUnanswered" class="text-2xl font-extrabold text-slate-600 dark:text-slate-300">0</div>
+                <div class="text-xs text-slate-600 dark:text-slate-300">Chưa làm</div>
+              </div>
               <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30">
                 <div id="sumPercent" class="text-2xl font-extrabold text-amber-600 dark:text-amber-400">0%</div>
                 <div class="text-xs text-slate-600 dark:text-slate-300">Điểm / Tỷ lệ</div>
               </div>
-              <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30">
+              <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-500/10 border border-sky-200 dark:border-sky-500/30 col-span-2 sm:col-span-1">
                 <div id="sumTime" class="text-2xl font-extrabold text-sky-600 dark:text-sky-400">00:00</div>
                 <div class="text-xs text-slate-600 dark:text-slate-300">Thời gian</div>
               </div>
@@ -405,6 +439,20 @@
             <div class="flex flex-wrap gap-2">
               <button onclick="switchTab('wrong')" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold">Xem câu sai cần cải thiện</button>
               <button onclick="switchTab('home')" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-navy-800 hover:bg-slate-200 text-sm font-semibold">Về trang chủ</button>
+            </div>
+
+            <!-- FULL REVIEW LIST WITH FILTERS -->
+            <div class="pt-4 border-t border-slate-200 dark:border-navy-700 space-y-4">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h4 class="font-bold text-base">Xem lại chi tiết toàn bộ câu hỏi &amp; Giải thích</h4>
+                <div class="flex flex-wrap gap-1.5" id="reviewFilterBtns">
+                  <button data-rfilter="all" onclick="setReviewFilter('all')" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-navy-900 text-white dark:bg-amber-500 dark:text-navy-950">Tất cả</button>
+                  <button data-rfilter="correct" onclick="setReviewFilter('correct')" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-emerald-600">Câu đúng</button>
+                  <button data-rfilter="wrong" onclick="setReviewFilter('wrong')" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-rose-600">Câu sai</button>
+                  <button data-rfilter="unanswered" onclick="setReviewFilter('unanswered')" class="rf-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300">Chưa làm</button>
+                </div>
+              </div>
+              <div id="reviewListContainer" class="space-y-3"></div>
             </div>
           </div>
         </div>
@@ -696,6 +744,8 @@
       answers: {}, // index -> optionIdx
       currentIdx: 0,
       paletteFilter: 'all',
+      reviewFilter: 'all',
+      submitMode: false, // true = Gửi đáp án mới chấm (Exam Mode)
       timed: false,
       countdown: false,
       seconds: 0,
@@ -893,11 +943,12 @@
       `;
 
       const chQuestions = RAW_QUESTIONS.filter(q => q.ch === ch);
-      const btns = [20, 50, 100].map(n => {
+      const btns = [20, 50, 60, 100].map(n => {
         const actual = Math.min(n, chQuestions.length);
-        return `<button onclick="startQuickQuiz(${ch}, ${actual}, true, 'Chương ${ch} – ${actual} câu')" class="p-3.5 rounded-xl border border-slate-200 dark:border-navy-700 hover:border-amber-400 bg-slate-50 dark:bg-navy-800 text-left transition">
+        const isSubmit = n === 60;
+        return `<button onclick="startQuickQuiz(${ch}, ${actual}, true, 'Chương ${ch} – ${actual} câu', ${isSubmit})" class="p-3.5 rounded-xl border ${isSubmit ? 'border-amber-400 bg-amber-500/10' : 'border-slate-200 dark:border-navy-700 bg-slate-50 dark:bg-navy-800'} hover:border-amber-400 text-left transition">
           <div class="text-lg font-extrabold text-navy-900 dark:text-amber-400">${n} câu</div>
-          <div class="text-xs text-slate-500 dark:text-slate-300">${actual < n ? 'Hiện có ' + actual + ' câu' : 'Tính thời gian'}</div>
+          <div class="text-xs text-slate-500 dark:text-slate-300">${isSubmit ? 'Nộp bài mới chấm' : (actual < n ? 'Hiện có ' + actual + ' câu' : 'Tính thời gian')}</div>
         </button>`;
       }).join('');
 
@@ -925,7 +976,19 @@
       const slider = document.getElementById('randomCountSlider');
       if (n >= 50 && n <= 100) slider.value = n;
       document.getElementById('randomCountLabel').textContent = n + ' câu';
-      startQuickQuiz('all', n, false, `Ôn tập trộn đề – ${n} câu`);
+      const isSubmit = getRandomGradeMode() === 'submit';
+      startQuickQuiz('all', n, false, `Ôn tập trộn đề – ${n} câu`, isSubmit);
+    }
+
+    function getRandomGradeMode() {
+      const el = document.querySelector('input[name="randomGradeMode"]:checked');
+      return el ? el.value : 'instant';
+    }
+
+    function startRandomCustom() {
+      const count = parseInt(document.getElementById('randomCountSlider').value, 10);
+      const isSubmit = getRandomGradeMode() === 'submit';
+      startQuickQuiz('all', count, false, `Ôn tập trộn đề (${count} câu)`, isSubmit);
     }
 
     // =========================================================================
@@ -940,20 +1003,25 @@
       return a;
     }
 
-    function startQuickQuiz(scope, count, timed, title) {
+    function startQuickQuiz(scope, count, timed, title, submitMode = false) {
       let pool = scope === 'all' ? [...RAW_QUESTIONS] : RAW_QUESTIONS.filter(q => q.ch === scope);
       pool = shuffle(pool).slice(0, Math.min(count, pool.length));
-      launchQuiz(pool, title, timed, false, 0, false);
+      launchQuiz(pool, title, timed, false, 0, false, submitMode);
     }
 
     function startExam50() {
       const pool = shuffle(RAW_QUESTIONS).slice(0, Math.min(50, RAW_QUESTIONS.length));
-      launchQuiz(pool, 'Thi thử 50 câu / 60 phút', true, true, 60 * 60, false);
+      launchQuiz(pool, 'Thi thử 50 câu / 60 phút', true, true, 60 * 60, false, true);
+    }
+
+    function startExam60() {
+      const pool = shuffle(RAW_QUESTIONS).slice(0, Math.min(60, RAW_QUESTIONS.length));
+      launchQuiz(pool, `Mốc 60 câu (${pool.length} câu • Nộp bài mới chấm)`, true, false, 0, false, true);
     }
 
     function startChallenge(randomOrder) {
       const pool = randomOrder ? shuffle(RAW_QUESTIONS) : [...RAW_QUESTIONS].sort((a, b) => a.id - b.id);
-      launchQuiz(pool, `Thách thức toàn bộ (${pool.length} câu)`, true, false, 0, false);
+      launchQuiz(pool, `Thách thức toàn bộ (${pool.length} câu)`, true, false, 0, false, false);
     }
 
     function startWrongPractice() {
@@ -963,10 +1031,10 @@
         showToast('Tuyệt vời! Bạn chưa có câu sai nào.');
         return;
       }
-      launchQuiz(pool, `Ôn lại ${pool.length} câu sai`, false, false, 0, true);
+      launchQuiz(pool, `Ôn lại ${pool.length} câu sai`, false, false, 0, true, false);
     }
 
-    function launchQuiz(questions, title, timed, countdown, startSeconds, wrongMode) {
+    function launchQuiz(questions, title, timed, countdown, startSeconds, wrongMode, submitMode = false) {
       stopTimer();
       quiz = {
         active: true,
@@ -975,6 +1043,8 @@
         answers: {},
         currentIdx: 0,
         paletteFilter: 'all',
+        reviewFilter: 'all',
+        submitMode,
         timed,
         countdown,
         seconds: startSeconds,
@@ -990,6 +1060,8 @@
       document.getElementById('quizSummaryCard').classList.add('hidden');
       document.getElementById('quizTitle').textContent = title;
       document.getElementById('quizTimerBox').classList.toggle('hidden', !timed);
+      document.getElementById('quizExamModeBadge').classList.toggle('hidden', !submitMode);
+      document.getElementById('btnSubmitQuiz').classList.remove('hidden');
 
       if (timed) {
         updateTimerUI();
@@ -1038,8 +1110,10 @@
       const answeredCount = Object.keys(quiz.answers).length;
       const correctCount = Object.entries(quiz.answers).filter(([idx, opt]) => quiz.questions[idx].a === opt).length;
       const wrongCount = answeredCount - correctCount;
+      const revealNow = !quiz.submitMode || quiz.finished;
 
       document.getElementById('quizProgressText').textContent = `${answeredCount}/${quiz.questions.length}`;
+      document.getElementById('quizLiveScoreWrap').classList.toggle('hidden', !revealNow);
       document.getElementById('quizCorrectLive').textContent = correctCount;
       document.getElementById('quizWrongLive').textContent = wrongCount;
       document.getElementById('quizProgressBar').style.width = `${(answeredCount / quiz.questions.length) * 100}%`;
@@ -1059,30 +1133,48 @@
 
       const chosen = quiz.answers[quiz.currentIdx];
       const hasAnswered = chosen !== undefined;
+      const lockOptions = quiz.finished || (!quiz.submitMode && hasAnswered);
 
       document.getElementById('qOptions').innerHTML = q.o.map((opt, i) => {
         let cls = 'bg-slate-50 dark:bg-navy-800 border-slate-200 dark:border-navy-700 hover:border-amber-400';
-        if (hasAnswered) {
-          if (i === q.a) cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
-          else if (i === chosen && i !== q.a) cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-900 dark:text-rose-200';
-          else cls = 'bg-slate-50/50 dark:bg-navy-800/50 border-slate-200 dark:border-navy-700 opacity-70';
+        let badgeCls = 'bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600';
+
+        if (revealNow && (hasAnswered || quiz.finished)) {
+          if (i === q.a) {
+            cls = 'bg-emerald-50 dark:bg-emerald-500/20 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+            badgeCls = 'bg-emerald-600 text-white';
+          } else if (i === chosen && i !== q.a) {
+            cls = 'bg-rose-50 dark:bg-rose-500/20 border-rose-500 text-rose-900 dark:text-rose-200';
+            badgeCls = 'bg-rose-600 text-white';
+          } else {
+            cls = 'bg-slate-50/50 dark:bg-navy-800/50 border-slate-200 dark:border-navy-700 opacity-70';
+          }
+        } else if (quiz.submitMode && hasAnswered && i === chosen) {
+          cls = 'bg-sky-50 dark:bg-sky-500/20 border-sky-500 text-sky-900 dark:text-sky-200 font-semibold';
+          badgeCls = 'bg-sky-600 text-white';
         }
+
         return `
-          <button ${hasAnswered ? 'disabled' : ''} onclick="selectOption(${i})" class="option-btn w-full text-left p-3.5 rounded-xl border-2 flex items-start gap-3 ${cls}">
-            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${hasAnswered && i === q.a ? 'bg-emerald-600 text-white' : hasAnswered && i === chosen ? 'bg-rose-600 text-white' : 'bg-white dark:bg-navy-900 border border-slate-300 dark:border-navy-600'}">${LETTERS[i]}</span>
+          <button ${lockOptions ? 'disabled' : ''} onclick="selectOption(${i})" class="option-btn w-full text-left p-3.5 rounded-xl border-2 flex items-start gap-3 ${cls}">
+            <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-extrabold shrink-0 ${badgeCls}">${LETTERS[i]}</span>
             <span class="text-sm leading-relaxed pt-0.5">${opt}</span>
           </button>
         `;
       }).join('');
 
       const expBox = document.getElementById('qExplanationBox');
-      if (hasAnswered) {
+      if (revealNow && (hasAnswered || quiz.finished)) {
         const isRight = chosen === q.a;
+        const isUnans = !hasAnswered;
         expBox.className = 'rounded-xl p-4 border text-sm leading-relaxed space-y-2 ' +
-          (isRight ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/40' : 'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-500/40');
-        document.getElementById('qExplainTitle').innerHTML = isRight
-          ? '<span class="text-emerald-700 dark:text-emerald-300">✓ Chính xác! Giải thích & Mở rộng:</span>'
-          : '<span class="text-rose-700 dark:text-rose-300">✗ Chưa chính xác! Giải thích & Mở rộng:</span>';
+          (isUnans ? 'bg-slate-100 dark:bg-navy-800 border-slate-300 dark:border-navy-600' :
+           isRight ? 'bg-emerald-50 dark:bg-emerald-500/10 border-emerald-300 dark:border-emerald-500/40' :
+                     'bg-rose-50 dark:bg-rose-500/10 border-rose-300 dark:border-rose-500/40');
+        document.getElementById('qExplainTitle').innerHTML = isUnans
+          ? '<span class="text-slate-600 dark:text-slate-300">• Chưa chọn đáp án! Giải thích &amp; Mở rộng:</span>'
+          : isRight
+            ? '<span class="text-emerald-700 dark:text-emerald-300">✓ Chính xác! Giải thích &amp; Mở rộng:</span>'
+            : '<span class="text-rose-700 dark:text-rose-300">✗ Chưa chính xác! Giải thích &amp; Mở rộng:</span>';
         document.getElementById('qExplainDetail').innerHTML = generateExplanation(q);
 
         const inWrongList = getWrongIds().includes(q.id);
@@ -1094,11 +1186,21 @@
 
       document.getElementById('btnPrevQ').disabled = quiz.currentIdx === 0;
       document.getElementById('btnPrevQ').classList.toggle('opacity-40', quiz.currentIdx === 0);
-      document.getElementById('btnNextQ').textContent = quiz.currentIdx === quiz.questions.length - 1 ? 'Nộp bài →' : 'Câu tiếp theo →';
+      document.getElementById('btnNextQ').textContent = quiz.currentIdx === quiz.questions.length - 1 ? (quiz.finished ? 'Hoàn tất ✓' : 'Nộp bài & Chấm điểm →') : 'Câu tiếp theo →';
     }
 
     function selectOption(optIdx) {
+      if (quiz.finished) return;
       const q = quiz.questions[quiz.currentIdx];
+
+      if (quiz.submitMode) {
+        // Chế độ Gửi đáp án mới chấm: chỉ lưu và đổi lựa chọn, KHÔNG chấm hay lưu thống kê ngay
+        quiz.answers[quiz.currentIdx] = optIdx;
+        renderQuestion();
+        renderPalette();
+        return;
+      }
+
       if (quiz.answers[quiz.currentIdx] !== undefined) return;
       quiz.answers[quiz.currentIdx] = optIdx;
 
@@ -1155,11 +1257,12 @@
 
     function renderPalette() {
       const grid = document.getElementById('paletteGrid');
+      const revealNow = !quiz.submitMode || quiz.finished;
       const items = quiz.questions.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
         const ans = quiz.answers[idx];
         if (quiz.paletteFilter === 'unanswered') return ans === undefined;
-        if (quiz.paletteFilter === 'correct') return ans !== undefined && ans === q.a;
-        if (quiz.paletteFilter === 'wrong') return ans !== undefined && ans !== q.a;
+        if (quiz.paletteFilter === 'correct') return revealNow && ans !== undefined && ans === q.a;
+        if (quiz.paletteFilter === 'wrong') return revealNow && ans !== undefined && ans !== q.a;
         return true;
       });
       document.getElementById('paletteCount').textContent = `${items.length}/${quiz.questions.length} câu`;
@@ -1167,7 +1270,11 @@
         const ans = quiz.answers[idx];
         let cls = 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300 border-transparent';
         if (ans !== undefined) {
-          cls = ans === q.a ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+          if (revealNow) {
+            cls = ans === q.a ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white';
+          } else {
+            cls = 'bg-sky-500 text-white'; // Đã chọn trong chế độ nộp bài mới chấm
+          }
         }
         const ring = idx === quiz.currentIdx ? 'ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-navy-900' : '';
         return `<button onclick="jumpToQuestion(${idx})" class="h-8 rounded-lg text-xs font-bold transition ${cls} ${ring}" title="Câu gốc #${q.id}">${idx + 1}</button>`;
@@ -1186,20 +1293,43 @@
       stopTimer();
 
       const total = quiz.questions.length;
-      const correct = Object.entries(quiz.answers).filter(([idx, opt]) => quiz.questions[idx].a === opt).length;
-      const wrong = total - correct;
+      let correct = 0, wrong = 0, unanswered = 0;
+      const wrongToSave = [];
+
+      quiz.questions.forEach((q, idx) => {
+        const ans = quiz.answers[idx];
+        if (ans === undefined) {
+          unanswered++;
+        } else if (ans === q.a) {
+          correct++;
+        } else {
+          wrong++;
+          wrongToSave.push(q.id);
+        }
+      });
+
+      // Nếu là chế độ nộp bài mới chấm thì giờ mới cộng thống kê & lưu câu sai
+      const s = getStats();
+      if (quiz.submitMode) {
+        s.answered += (correct + wrong);
+        s.correct += correct;
+        if (wrongToSave.length) {
+          setWrongIds([...getWrongIds(), ...wrongToSave]);
+        }
+      }
+      s.sessions += 1;
+      setStats(s);
+
       const percent = Math.round((correct / total) * 100);
       const elapsed = quiz.countdown ? (60 * 60 - quiz.seconds) : quiz.seconds;
 
       document.getElementById('sumCorrect').textContent = correct;
       document.getElementById('sumWrong').textContent = wrong;
+      document.getElementById('sumUnanswered').textContent = unanswered;
       document.getElementById('sumPercent').textContent = percent + '%';
       document.getElementById('sumTime').textContent = formatTime(elapsed);
       document.getElementById('quizSummaryCard').classList.remove('hidden');
-
-      const s = getStats();
-      s.sessions += 1;
-      setStats(s);
+      document.getElementById('btnSubmitQuiz').classList.add('hidden');
 
       pushHistory({
         title: quiz.title,
@@ -1210,7 +1340,76 @@
         date: new Date().toLocaleDateString('vi-VN')
       });
 
-      document.getElementById('quizSummaryCard').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      renderQuestion();
+      renderPalette();
+      setReviewFilter('all');
+      document.getElementById('quizSummaryCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function setReviewFilter(f) {
+      quiz.reviewFilter = f;
+      document.querySelectorAll('.rf-btn').forEach(b => {
+        const active = b.dataset.rfilter === f;
+        b.className = 'rf-btn px-3 py-1.5 rounded-lg text-xs font-bold transition ' +
+          (active ? 'bg-navy-900 text-white dark:bg-amber-500 dark:text-navy-950' : 'bg-slate-100 dark:bg-navy-800 text-slate-600 dark:text-slate-300');
+      });
+      renderReviewList();
+    }
+
+    function renderReviewList() {
+      const container = document.getElementById('reviewListContainer');
+      const items = quiz.questions.map((q, idx) => ({ q, idx })).filter(({ q, idx }) => {
+        const ans = quiz.answers[idx];
+        if (quiz.reviewFilter === 'correct') return ans !== undefined && ans === q.a;
+        if (quiz.reviewFilter === 'wrong') return ans !== undefined && ans !== q.a;
+        if (quiz.reviewFilter === 'unanswered') return ans === undefined;
+        return true;
+      });
+
+      if (!items.length) {
+        container.innerHTML = '<div class="text-sm text-slate-500 italic py-4 text-center">Không có câu hỏi nào trong bộ lọc này.</div>';
+        return;
+      }
+
+      container.innerHTML = items.map(({ q, idx }) => {
+        const ans = quiz.answers[idx];
+        const isUnans = ans === undefined;
+        const isRight = !isUnans && ans === q.a;
+        const borderCls = isUnans
+          ? 'border-slate-300 dark:border-navy-600 bg-slate-50 dark:bg-navy-800/50'
+          : isRight
+            ? 'border-emerald-300 dark:border-emerald-500/40 bg-emerald-50/50 dark:bg-emerald-500/5'
+            : 'border-rose-300 dark:border-rose-500/40 bg-rose-50/50 dark:bg-rose-500/5';
+        const statusBadge = isUnans
+          ? '<span class="px-2 py-0.5 rounded bg-slate-200 dark:bg-navy-700 text-slate-700 dark:text-slate-200 text-xs font-bold">Chưa làm</span>'
+          : isRight
+            ? '<span class="px-2 py-0.5 rounded bg-emerald-600 text-white text-xs font-bold">✓ Đúng</span>'
+            : '<span class="px-2 py-0.5 rounded bg-rose-600 text-white text-xs font-bold">✗ Sai</span>';
+
+        return `
+          <div class="rounded-xl border p-4 space-y-2.5 ${borderCls}">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-xs px-2 py-0.5 rounded bg-navy-900 text-amber-300">Câu ${idx + 1} (Gốc #${q.id})</span>
+                <span class="text-xs text-slate-500">Chương ${q.ch}</span>
+              </div>
+              ${statusBadge}
+            </div>
+            <p class="text-sm font-bold text-navy-950 dark:text-white leading-relaxed">${q.q}</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs">
+              ${q.o.map((opt, i) => {
+                let oCls = 'px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-navy-700 bg-white/70 dark:bg-navy-900/60';
+                if (i === q.a) oCls = 'px-2.5 py-1.5 rounded-lg border-2 border-emerald-500 bg-emerald-50 dark:bg-emerald-500/20 text-emerald-900 dark:text-emerald-200 font-semibold';
+                else if (i === ans && i !== q.a) oCls = 'px-2.5 py-1.5 rounded-lg border-2 border-rose-500 bg-rose-50 dark:bg-rose-500/20 text-rose-900 dark:text-rose-200 font-semibold';
+                return `<div class="${oCls}"><strong>${LETTERS[i]}.</strong> ${opt}</div>`;
+              }).join('')}
+            </div>
+            <div class="text-xs leading-relaxed p-3 rounded-lg bg-white dark:bg-navy-900 border border-slate-200 dark:border-navy-700 text-slate-700 dark:text-slate-200">
+              ${generateExplanation(q)}
+            </div>
+          </div>
+        `;
+      }).join('');
     }
 
     function exitQuiz() {
